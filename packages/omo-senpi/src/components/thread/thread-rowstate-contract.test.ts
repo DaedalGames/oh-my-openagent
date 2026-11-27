@@ -13,6 +13,21 @@ import { B_ROW, createRemoteThreadFixture } from "./thread-remote-fixture"
 const fixture = createRemoteThreadFixture()
 afterEach(fixture.cleanup)
 
+test("device A preserves B's per-host evidence without treating a legacy row as verified", async () => {
+  const legacy = { ...B_ROW, durable_id: "legacy", session_id: "r0" }
+  const fast = { ...B_ROW, durable_id: "fast", session_id: "r1", liveness: { kind: "running", activity: "running" } }
+  const slow = { ...B_ROW, durable_id: "slow", session_id: "r2", liveness: { kind: "unknown", host: "engine-b2", reason: "host_not_answering" } }
+  const b = fixture.account({ rows: [legacy, fast, slow] })
+  const { run } = fixture.surface(b.remote)
+  const result = await run("thread_list", { all_scope: true })
+  if (!("threads" in result)) throw new Error("no rows")
+  const row = (id: string) => result.threads.find(item => item.thread === id)
+  expect(row("legacy")).toMatchObject({ state: "idle", verification: "unverified" })
+  expect(row("fast")).toMatchObject({ state: "running", liveness: fast.liveness })
+  expect(row("slow")).toMatchObject({ state: "unknown", liveness: slow.liveness })
+  expect(result.devices?.find(device => device.device === "b")).toMatchObject({ host_counts: null })
+})
+
 test("a held peer is identified on its list row and on three successive admission answers", async () => {
   const hold = { kind: "session_hold", key: "interrupted-run", since: new Date(0).toISOString() }
   const account = fixture.account({ liveState: { paused: true, holds: [hold] } })
