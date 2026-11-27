@@ -1,8 +1,83 @@
 import { afterEach, expect, test } from "bun:test"
+import { once } from "node:events"
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { createConnection, createServer } from "node:net"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { fakeHostTransport } from "../../../../senpi-task/src/runners/rpc-host/__fixtures__/fake-host-transport"
+import { createGatewayStore } from "./gateway/store"
+import { createLiveThreadSurface } from "./live-surface"
+import { createThreadTools } from "./tools"
 import { B_ROW, createRemoteThreadFixture } from "./thread-remote-fixture"
 
 const fixture = createRemoteThreadFixture()
 afterEach(fixture.cleanup)
+
+test("one host missing the listing deadline cannot turn its claimed session inactive", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "row-"))
+  const fast = join(dir, "rpc.sock")
+  const slow = join(dir, "i-0123456789abcdef.sock")
+  const file = join(dir, "slow.jsonl")
+  const transport = fakeHostTransport(fast)
+  const store = createGatewayStore({ agentDir: dir })
+  const server = createServer(socket => transport.authenticate(socket, () => {
+    socket.setEncoding("utf8")
+    let pending = ""
+    socket.on("data", chunk => {
+      pending += chunk
+      for (let end; (end = pending.indexOf("\n")) >= 0;) {
+        const frame = JSON.parse(pending.slice(0, end))
+        pending = pending.slice(end + 1)
+        const data = frame.type === "list_sessions"
+          ? { sessions: [{ sessionId: "rpc-1", durableSessionId: "fast", cwd: process.cwd(), activity: "running" }] }
+          : {}
+        socket.write(`${JSON.stringify({ id: frame.id, type: "response", command: frame.type, success: true, data })}\n`)
+      }
+    })
+  }))
+  try {
+    writeFileSync(file, JSON.stringify({ type: "session", id: "slow", cwd: process.cwd(), timestamp: new Date(0).toISOString() }) + "\n")
+    const listening = once(server, "listening")
+    server.listen(transport.listenAddress)
+    await listening
+    let now = 1000
+    let expired = 0
+    const host = createLiveThreadSurface(undefined, {
+      env: { HOME: dir, SENPI_RPC_SOCKET: fast },
+      exists: path => path === fast || path === slow,
+      registry: async () => [],
+      statusAll: async () => [
+        { socket: fast, reachable: true, session_paths: [] },
+        { socket: slow, reachable: true, session_paths: [file] },
+      ],
+      now: () => now,
+      connect: path => {
+        if (path === transport.listenAddress) return createConnection(path)
+        now += 10_001
+        expired++
+        throw new Error("thread RPC request timed out")
+      },
+    })
+    const tools = createThreadTools({ host, store, stateDirectory: dir, callerSessionId: () => "caller", callerWorkspaceRoot: () => process.cwd() })
+    const list = tools.find(tool => tool.name === "thread_list")
+    if (!list) throw new Error("thread_list missing")
+    const result = (await list.execute("list", { all_scope: true }, undefined, undefined, undefined as never)).details.result
+    expect(expired).toBe(1)
+    expect(result.kind).toBe("ok")
+    if (!("threads" in result)) throw new Error("no rows")
+    const rows: readonly { thread: string; state?: string }[] = result.threads
+    expect(rows.find(row => row.thread === "fast")?.state).toBe("running")
+    const row = rows.find(row => row.thread === "slow")
+    if (row?.state === "inactive") {
+      expect(row).toMatchObject({ status: "resumable", state: "inactive", error_note: "live_unresponsive" })
+    }
+    expect(row).toMatchObject({ state: "unknown" })
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()))
+    await store.dispose()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
 
 test("resuming an interrupted peer sends exactly one Stop-preserving request for its observed pause sequence", async () => {
   const account = fixture.account({
