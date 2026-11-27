@@ -13,6 +13,46 @@ import { B_ROW, createRemoteThreadFixture } from "./thread-remote-fixture"
 const fixture = createRemoteThreadFixture()
 afterEach(fixture.cleanup)
 
+test("a held peer is identified on its list row and on three successive admission answers", async () => {
+  const hold = { kind: "session_hold", key: "interrupted-run", since: new Date(0).toISOString() }
+  const account = fixture.account({ liveState: { paused: true, holds: [hold] } })
+  const port = account.remote.sessions
+  let admitted = 0
+  const admissions = ["held", "queued", "already_admitted"]
+  let denyPostProbe = false
+  const { run } = fixture.surface({
+    ...account.remote,
+    sessions: {
+      ...port,
+      async sessionCommand(device, session, rpc, options) {
+        if (rpc.type === "admit_external_message") {
+          const kind = admissions[admitted++]
+          denyPostProbe = kind === "queued"
+          return { kind: "ok", response: { type: "response", command: rpc.type, success: true, data: { kind } } }
+        }
+        if (rpc.type === "get_state" && denyPostProbe) {
+          denyPostProbe = false
+          return { kind: "refused", reason: "host_not_answering" }
+        }
+        return port.sessionCommand(device, session, rpc, options)
+      },
+    },
+  })
+  const listed = await run("thread_list", { all_scope: true })
+  const replies = []
+  for (const n of [1, 2, 3]) {
+    const answer = await run("thread_send", { thread: B_ROW.durable_id, message: `message ${n}` })
+    expect(answer.kind).toBe("ok")
+    if ("delivery" in answer) replies.push(answer.delivery)
+  }
+  expect(admitted).toBe(3)
+  if (!("threads" in listed)) throw new Error("no rows")
+  expect({ row: listed.threads.find(row => row.thread === B_ROW.durable_id), replies }).toMatchObject({
+    row: { state: "held", hold: { key: hold.key, since: hold.since } },
+    replies: [1, 2, 3].map(queue_position => ({ kind: "queued", queue_position, waiting_on: { kind: "hold", key: hold.key } })),
+  })
+})
+
 test("one host missing the listing deadline cannot turn its claimed session inactive", async () => {
   const dir = mkdtempSync(join(tmpdir(), "row-"))
   const fast = join(dir, "rpc.sock")
