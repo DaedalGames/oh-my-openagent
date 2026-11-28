@@ -13,6 +13,7 @@ import type {
   ThreadSetReasoningResult,
   ThreadWaitOutcome,
 } from "../../../thread/contracts/results"
+import type { ResumeAnswer } from "../../../thread/control/resume"
 import type { ReleaseSessionReply } from "../../../thread/gateway/adapter"
 import type { LocatedThread } from "../../../thread/sdk"
 import type { FollowEvent, FollowOutcome, JsonObject, ReadPage, SessionDetail, SessionRow } from "../../../remote/types"
@@ -36,6 +37,9 @@ export type {
   ThreadSetModelResult,
   ThreadSetReasoningResult,
 }
+
+/** threads.resume (contract row 30): the receipt of the guarded resume, or the hold that stands and who can lift it. */
+export type ThreadResumeResult = ResumeAnswer
 
 export type ThreadReadAfterWaitResult = Exclude<ThreadReadResult, { readonly kind: "error" }> & {
   readonly wait: ThreadWaitOutcome

@@ -698,6 +698,12 @@
       "issue": "#13016"
     },
     {
+      "id": "threads.resume",
+      "gap": "partial: a resume on another device is refused unsupported (guard_support_unproven) until the relay proves the receiving engine enforces the guard; no conformance scenario of its inputs yet",
+      "slice": "P1b",
+      "issue": "#15274"
+    },
+    {
       "id": "threads.runToCompletion",
       "gap": "no SDK call",
       "slice": "OC1b",

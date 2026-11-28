@@ -1,7 +1,8 @@
 {
   "domain": "threads",
   "inert": {
-    "threads.create.fork_from": "every value is refused unsupported (details.reason fork_unsupported) until the engine forks on open (#13031); scenario threads.create/fork pins that refusal"
+    "threads.create.fork_from": "every value is refused unsupported (details.reason fork_unsupported) until the engine forks on open (#13031); scenario threads.create/fork pins that refusal",
+    "threads.resume.resume": "the alias marker thread_create's resume branch passes: threads.resume({ thread }) and threads.resume({ thread, resume: true }) are one call, so no scenario can differ in it"
   },
   "scenarios": [
     {
@@ -7040,6 +7041,103 @@
           }
         }
       ]
+    },
+    {
+      "id": "threads.resume/interrupted-run",
+      "row": "threads.resume",
+      "kind": "effect",
+      "input": {
+        "thread": "t-1"
+      },
+      "expect": [
+        {
+          "port": "host",
+          "op": "get_state"
+        },
+        {
+          "port": "host",
+          "op": "resume_session",
+          "args": {
+            "thread": "t-1"
+          }
+        },
+        {
+          "port": "host",
+          "op": "open_session",
+          "count": 0
+        }
+      ],
+      "target": "this_device"
+    },
+    {
+      "id": "threads.resume/all-scope",
+      "row": "threads.resume",
+      "kind": "effect",
+      "input": {
+        "thread": "t-1",
+        "all_scope": true
+      },
+      "expect": [
+        {
+          "port": "host",
+          "op": "list_sessions",
+          "args": {
+            "scope": "all"
+          }
+        },
+        {
+          "port": "host",
+          "op": "get_state"
+        },
+        {
+          "port": "host",
+          "op": "resume_session",
+          "args": {
+            "thread": "t-1"
+          }
+        }
+      ],
+      "target": "this_device"
+    },
+    {
+      "id": "threads.resume/missing",
+      "row": "threads.resume",
+      "kind": "refusal",
+      "refusal": "not_found",
+      "input": {
+        "thread": "nobody"
+      },
+      "expect": [
+        {
+          "port": "host",
+          "op": "resume_session",
+          "count": 0
+        }
+      ],
+      "target": "this_device"
+    },
+    {
+      "id": "threads.resume/on-other-device",
+      "row": "threads.resume",
+      "kind": "effect",
+      "input": {
+        "thread": "studio/t-2"
+      },
+      "expect": [
+        {
+          "port": "remote",
+          "op": "sessions.resume",
+          "args": {
+            "thread": "studio/t-2"
+          }
+        },
+        {
+          "port": "host",
+          "op": "resume_session",
+          "count": 0
+        }
+      ],
+      "target": "other_device"
     }
   ]
 }
