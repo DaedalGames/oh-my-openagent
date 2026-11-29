@@ -191,6 +191,7 @@ const PORT_NAMES = {
   onUnexpected: true,
   deviceServiceStatus: true,
   signInProcess: true,
+  fileSystem: true,
   remoteTimers: true,
 } as const satisfies Record<keyof OmoSdkPorts, true>
 
@@ -284,6 +285,17 @@ function canaryPorts(fault: boolean, home: string): OmoSdkPorts {
     },
     deviceServiceStatus: fault ? failing(CANARIES.providerKey) : async () => "not_running",
     signInProcess: fault ? (failing(CANARIES.userCode) as never) : healthySignIn,
+    // config.status's file-system port: healthy, no config file exists; faulting, every read throws holding a secret.
+    fileSystem: fault
+      ? {
+          existsSync: () => {
+            throw new Error(`port failed while holding ${CANARIES.providerKey}`)
+          },
+          readFileSync: () => {
+            throw new Error(`port failed while holding ${CANARIES.providerKey}`)
+          },
+        }
+      : { existsSync: () => false, readFileSync: () => "" },
     host: canaryHost(fault),
     // With ports faulting the gateway store faults too; healthy, it is a store the scan builds in its own scratch agent
     // dir, so its file is read column by column.
@@ -400,6 +412,7 @@ const EXPECTED_B8_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<string, 
   fault: {
     script: [
       "threads.list",
+      "threads.resolve",
       "threads.read",
       "threads.locate",
       "threads.send",
@@ -413,6 +426,7 @@ const EXPECTED_B8_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<string, 
     ],
     person: [
       "threads.list",
+      "threads.resolve",
       "threads.read",
       "threads.locate",
       "threads.send",
@@ -430,15 +444,12 @@ const EXPECTED_B8_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<string, 
 // Built, permitted calls that answer without touching a port, with every port faulting (observed; each with its reason).
 // Permitted, built calls that still answer without a port: GAPS, each with the slice that gives the call its port. The
 // list is closed and self-retiring: once the call touches a port, the exact-list check below fails until its entry is
-// removed. config.status reads the config files under the home directly; daemon.warm opens the daemon's socket directly.
+// removed. daemon.warm opens the daemon's socket directly.
 const PORT_GAPS: readonly {
   readonly call: RootCallKey
   readonly principals: readonly string[]
   readonly owner: string
-}[] = [
-  { call: "config.status", principals: ["script", "person"], owner: "C1b" },
-  { call: "daemon.warm", principals: ["script", "person"], owner: "C1a" },
-]
+}[] = [{ call: "daemon.warm", principals: ["script", "person"], owner: "C1a" }]
 const ANSWERED_WITHOUT_A_PORT: Readonly<Record<string, readonly string[]>> = Object.fromEntries(
   ["script", "person", "session", "connector", "service"].map((kind) => [
     kind,
@@ -504,6 +515,12 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
     port: "ports.session",
     scanned: true,
   },
+  "devices.resolve": {
+    kinds: { script: ["not_found"], person: ["not_found"], session: ["not_found"] },
+    scanned: false,
+    owner: "T1a",
+    reason: "the scan's fake roster holds no device with the sample id",
+  },
   "threads.close": {
     kinds: { script: ["caller_context_missing", "not_found"], person: ["caller_context_missing", "not_found"] },
     scanned: false,
@@ -536,7 +553,7 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
   },
   "threads.list": { kinds: { script: ["not_implemented", "ok"], person: ["not_implemented", "ok"] }, scanned: true },
   "threads.locate": {
-    kinds: { script: ["not_found"], person: ["not_found"] },
+    kinds: { script: ["not_found"], person: ["not_found"], session: ["not_found"] },
     scanned: false,
     owner: "T1a",
     reason: NO_THREAD,
@@ -565,6 +582,12 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
     owner: "T1a",
     reason: NO_THREAD,
   },
+  "threads.resolve": {
+    kinds: { script: ["not_found"], person: ["not_found"], session: ["not_found"] },
+    scanned: false,
+    owner: "T1a",
+    reason: NO_THREAD,
+  },
   "threads.send": {
     kinds: { script: ["invalid_arguments", "not_found"], person: ["invalid_arguments", "not_found"] },
     scanned: false,
@@ -583,6 +606,7 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
 const EXPECTED_INPUT_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<string, readonly string[]>>>> = {
   ok: {
     script: [
+      "threads.resolve",
       "threads.read",
       "threads.locate",
       "threads.send",
@@ -594,8 +618,10 @@ const EXPECTED_INPUT_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<strin
       "threads.rename",
       "threads.extensions.call",
       "devices.rename",
+      "devices.resolve",
     ],
     person: [
+      "threads.resolve",
       "threads.read",
       "threads.locate",
       "threads.send",
@@ -607,9 +633,11 @@ const EXPECTED_INPUT_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<strin
       "threads.rename",
       "threads.extensions.call",
       "devices.rename",
+      "devices.resolve",
     ],
+    // A session's resolution calls name the address or device the session itself sent in their refusal (security design 4.6).
     // The rename answers the device it renamed, whose id is the caller's own input.
-    session: ["devices.rename"],
+    session: ["threads.resolve", "threads.locate", "devices.rename", "devices.resolve"],
   },
   fault: {},
 }
@@ -858,19 +886,15 @@ describe("the non-disclosure scan over the whole root", () => {
   const THREAD_CALLS = (Object.keys(ROOT_CALLS) as RootCallKey[]).filter(
     (key) => key.startsWith("threads.") || key === "daemon.warm",
   )
-  const SERVED_THREAD_CALLS = THREAD_CALLS.filter((key) =>
-    Object.hasOwn(
-      threadsNamespace({
-        agentDir: "/",
-        cwd: "/",
-        uid: 0,
-        user: "scan",
-        env: {},
-        principal: { kind: "script", uid: 0 },
-      }).members,
-      key,
-    ),
-  )
+  // The thread calls a principal's threads namespace serves: a script and a person all of them, a session its resolution
+  // calls (security design 4.6), the connector and the service none.
+  const servedThreadCalls = (principal: OmoPrincipal): RootCallKey[] =>
+    THREAD_CALLS.filter((key) =>
+      Object.hasOwn(
+        threadsNamespace({ agentDir: "/", cwd: "/", uid: 0, user: "scan", env: {}, principal }).members,
+        key,
+      ),
+    )
 
   for (const [fault, { reason, load }] of Object.entries(LOADER_FAULTS))
     for (const principal of PRINCIPALS)
@@ -918,7 +942,8 @@ describe("the non-disclosure scan over the whole root", () => {
           console: canariesIn(logged),
           files: canariesIn(written),
         }).toEqual({ answers: [], console: [], files: [] })
-        const reaches = principal === undefined || principal.kind === "person"
+        const served = servedThreadCalls(principal ?? { kind: "script", uid: 0 })
+        const reaches = served.length > 0
         const answered = THREAD_CALLS.filter((key) =>
           captured.some(
             (entry) =>
@@ -930,7 +955,7 @@ describe("the non-disclosure scan over the whole root", () => {
           ),
         )
         // The calls the threads namespace serves load the file; every other thread call answers before any loader.
-        expect({ reaches: loads > 0, answered }).toEqual({ reaches, answered: reaches ? SERVED_THREAD_CALLS : [] })
+        expect({ reaches: loads > 0, answered }).toEqual({ reaches, answered: served })
       })
 })
 
