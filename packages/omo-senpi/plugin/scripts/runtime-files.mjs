@@ -103,7 +103,9 @@ export const SDK_RUNTIME_FILES = [
     // device-invite.ts), the shared refusal guidance, devices/revoke.ts with the account view's revokeListed and the
     // address core's device resolver it runs (thread-address-core device, name, parse, refusals), and the code registry
     // its answers read (contract/codes.ts).
-    ceiling: 301_640,
+    // 301,620 with the mint's bearer built by memory-core's syncRequestHeaders (#13691's audit): 301,640 -> 301,620, -20 B,
+    // measured on the same base.
+    ceiling: 301_620,
     staticSet: "omo-sdk-enroll-static-modules.json",
     packages: ["zod"],
   },
