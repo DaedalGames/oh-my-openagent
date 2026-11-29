@@ -32,9 +32,7 @@ import {
 import { THREAD_FAMILY_PROMPT_GUIDELINES } from "./metadata"
 import { withClosedRows } from "./remote/closed-rows"
 import { threadLink } from "./thread-link"
-import { retirementOf } from "./retired"
-import { retiredFailure } from "./retired-failure"
-import { retirementHere } from "./retirement-here"
+import { retiredSendRefusal } from "./retirement-here"
 import { sentThreadLink } from "./tools/send-link"
 export type { ThreadTranscriptEntry } from "./reader"
 import { hashArgs } from "./gateway/hash-args"
@@ -772,11 +770,8 @@ async function deliverThrough(
     )
   const sessions = options.sessionsDirectory?.()
   if (target.kind === "local" && sessions !== undefined) {
-    const live = current.sessions.some(
-      (session) => (session.durableSessionId ?? session.sessionId) === target.thread_id,
-    )
-    const retired = live ? retirementOf(sessions, target.thread_id) : retirementHere(sessions, target.thread_id)
-    if (retired !== undefined) return retiredFailure(target.thread_id, retired)
+    const refused = retiredSendRefusal(sessions, current, target.thread_id, value.thread)
+    if (refused !== undefined) return refused
   }
   const turn = options.callerTurnId?.()
   const cause = options.callerCause?.()

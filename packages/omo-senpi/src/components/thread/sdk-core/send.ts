@@ -6,6 +6,7 @@ import { DEFAULT_THREAD_DELIVERY, type ThreadSendResult } from "../contracts"
 import { inSendResultOrder } from "../contracts/send-result-order"
 import type { DeliveryTarget } from "../gateway/transport"
 import type { GatewayDeliveryMode, GatewayDeliverySuccess } from "../gateway/types"
+import { retiredSendRefusal } from "../retirement-here"
 import { hostView, sendAddressBook } from "../tools/internals"
 import type { ThreadHostView } from "../tools/ports"
 import { sentThreadLink } from "../tools/send-link"
@@ -46,6 +47,9 @@ const SEND_KEYS = [
 ] as const
 
 const HERE_PREFIX = "here/"
+
+/** The view of a send to an id this device's gateway owns: it lists nothing (the tool's `PUBLISHED_SEND_VIEW`). */
+const OWNED_SEND_VIEW: ThreadHostView = { sessions: [], hosts: [], disk: [] }
 
 /** The thread part of a `here/<thread>` address, for building the local book: a session file answers a bare id. */
 const bareOf = (address: string): string =>
@@ -90,6 +94,12 @@ export function createSend(context: ThreadCoreContext) {
                 thread_id: across.thread,
                 ...(across.all_scope === undefined ? {} : { all_scope: across.all_scope }),
               }
+      }
+      // A retired thread takes no delivery from any sender: the same refusal the agent's thread_send answers (omo#15651).
+      const sessions = surface.sessionsDirectory?.()
+      if (target.kind === "local" && sessions !== undefined) {
+        const refused = retiredSendRefusal(sessions, routedWith ?? OWNED_SEND_VIEW, target.thread_id, request.thread)
+        if (refused !== undefined) return refused
       }
       // The engine admits a command-line delivery only from its own machine, so a send to another device goes the way
       // `omo remote send` does: this person's own input, a prompt keyed by the person principal (#14616). The process runs
