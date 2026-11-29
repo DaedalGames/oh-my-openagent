@@ -97,8 +97,13 @@ export const SDK_RUNTIME_FILES = [
     // 276,505 with #15572's audits satisfied: 275,562 -> 276,505, +943 B, measured: the ssh adapter spawns through
     // node:child_process with windowsHide (no Bun.spawn), and the device reads go through the account view
     // (account/index.ts, which brings account/sign-in.ts) instead of importing the account service's listing.
-    // INVITE_PIN_1
-    ceiling: 276_505,
+    // 301,640 with the invite route and devices.revoke's serving (#15631): 276,505 -> 301,640, +25,135 B, measured on
+    // 9719860ddd: the target's invite steps and the mint port (enroll/invite-sign-in.ts, events.ts, target-session.ts,
+    // code-sign-in.ts split from index.ts), the mint client and its wire rules (service-auth/device-invite-mint.ts,
+    // device-invite.ts), the shared refusal guidance, devices/revoke.ts with the account view's revokeListed and the
+    // address core's device resolver it runs (thread-address-core device, name, parse, refusals), and the code registry
+    // its answers read (contract/codes.ts).
+    ceiling: 301_640,
     staticSet: "omo-sdk-enroll-static-modules.json",
     packages: ["zod"],
   },
