@@ -541,7 +541,8 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
     scanned: true,
   },
   "devices.enroll": {
-    kinds: { script: ["ok"], person: ["ok"] },
+    // The input with only the required fields takes the code route with no onUserCode: the root refuses it (#14368).
+    kinds: { script: ["invalid_arguments", "ok"], person: ["invalid_arguments", "ok"] },
     port: "ports.enroll",
     scanned: true,
   },
@@ -550,6 +551,13 @@ const HEALTHY: Readonly<Record<string, HealthyRow>> = {
     kinds: { script: ["ok"], person: ["ok"], session: ["ok"] },
     port: "ports.session",
     scanned: true,
+  },
+  "devices.revoke": {
+    kinds: { script: ["not_found"], person: ["not_found"] },
+    port: "ports.session",
+    scanned: false,
+    owner: "A1c",
+    reason: "the scan's fake account lists no device the sample reference names, so nothing is revoked",
   },
   "threads.close": {
     kinds: { script: ["caller_context_missing", "not_found"], person: ["caller_context_missing", "not_found"] },
@@ -634,6 +642,7 @@ const EXPECTED_INPUT_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<strin
       "threads.rename",
       "threads.extensions.call",
       "devices.rename",
+      "devices.revoke",
     ],
     person: [
       "threads.read",
@@ -646,8 +655,10 @@ const EXPECTED_INPUT_ECHO: Readonly<Record<"ok" | "fault", Readonly<Record<strin
       "threads.rename",
       "threads.extensions.call",
       "devices.rename",
+      "devices.revoke",
     ],
-    // The rename answers the device it renamed, whose id is the caller's own input.
+    // The rename answers the device it renamed, whose id is the caller's own input; a revoke that names no device or
+    // more than one answers the reference the caller typed (the resolver's details), likewise the caller's own input.
     session: ["devices.rename"],
   },
   fault: {},

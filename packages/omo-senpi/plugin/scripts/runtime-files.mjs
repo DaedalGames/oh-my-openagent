@@ -97,6 +97,7 @@ export const SDK_RUNTIME_FILES = [
     // 276,505 with #15572's audits satisfied: 275,562 -> 276,505, +943 B, measured: the ssh adapter spawns through
     // node:child_process with windowsHide (no Bun.spawn), and the device reads go through the account view
     // (account/index.ts, which brings account/sign-in.ts) instead of importing the account service's listing.
+    // INVITE_PIN_1
     ceiling: 276_505,
     staticSet: "omo-sdk-enroll-static-modules.json",
     packages: ["zod"],
