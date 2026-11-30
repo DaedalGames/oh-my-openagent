@@ -14,6 +14,7 @@ socket.on("connect", () =>
         SENPI_RPC_HOST_IDLE_EXIT_MS: process.env.SENPI_RPC_HOST_IDLE_EXIT_MS,
         OMO_CONTEXT_FILES_AGENT_DIR_ONLY: process.env.OMO_CONTEXT_FILES_AGENT_DIR_ONLY,
         OMO_CONTEXT_FILES_STOP_AT: process.env.OMO_CONTEXT_FILES_STOP_AT,
+        FAKE_ENGINE_CLI_ROLE: process.env.FAKE_ENGINE_CLI_ROLE,
       },
     })}\n`,
   ),

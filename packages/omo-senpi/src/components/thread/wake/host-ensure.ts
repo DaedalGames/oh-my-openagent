@@ -2,7 +2,8 @@ import { execFile } from "node:child_process"
 import { existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 
-import { resolveSenpiLaunch, withoutForeignPackageDirEnv } from "../../memory/worker/senpi-command"
+import { type resolveSenpiLaunch, withoutForeignPackageDirEnv } from "../../memory/worker/senpi-command"
+import { resolveHostEnsureLaunch } from "./installed-launcher"
 
 export type EngineLauncher = ReturnType<typeof resolveSenpiLaunch>
 
@@ -58,7 +59,7 @@ export function engineHostEnsure(options: EngineHostEnsureOptions): () => Promis
   return async () => {
     let launch: EngineLauncher
     try {
-      launch = (options.launch ?? (() => resolveSenpiLaunch({ ...options.env })))()
+      launch = (options.launch ?? (() => resolveHostEnsureLaunch({ ...options.env })))()
     } catch (error) {
       options.warn(`thread wake: no engine CLI to ensure the operator host: ${String(error)}`)
       return
