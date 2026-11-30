@@ -1979,6 +1979,8 @@
     "packages/omo-senpi/src/components/thread/wake/engine-state.ts",
     "packages/omo-senpi/src/components/thread/wake/held-session.ts",
     "packages/omo-senpi/src/components/thread/wake/host-ensure.ts",
+    "packages/omo-senpi/src/components/thread/wake/installed-launcher-env.ts",
+    "packages/omo-senpi/src/components/thread/wake/installed-launcher.ts",
     "packages/omo-senpi/src/components/thread/wake/lazy-same-device-wake.ts",
     "packages/omo-senpi/src/components/thread/wake/memory-headroom.ts",
     "packages/omo-senpi/src/components/thread/wake/pending-sweep.ts",
