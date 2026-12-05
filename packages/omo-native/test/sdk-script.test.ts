@@ -30,8 +30,12 @@ import {basename} from "node:path"
 const mark = name => appendFileSync(process.env.OMO_PROBE_TRACE, Date.now() + " " + name + "\\n")
 mark("entered")
 channel("child_process").subscribe(({process: child}) => {
-  const name = basename(child.spawnfile ?? "").toLowerCase()
-  mark("spawn " + name)
+  let name = "unknown"
+  child.once("spawn", () => {
+    name = basename(child.spawnfile ?? "").toLowerCase()
+    mark("spawned " + name)
+  })
+  child.once("exit", (code, signal) => mark("exited " + name + " " + code + " " + signal))
   child.once("close", code => mark("closed " + name + " " + code))
 })
 const {createOmoSdk} = await import("omo-ai/sdk")

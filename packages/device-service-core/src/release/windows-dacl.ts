@@ -86,20 +86,29 @@ const SDDL_READER = DESCRIBE_DACL_SCRIPT.slice(0, DESCRIBE_DACL_SCRIPT.lastIndex
 const OWNER_ONLY_PASS_SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+function Report-Timing($stage) {
+  if ($env:OMO_PROBE_TRACE) { [IO.File]::AppendAllText($env:OMO_PROBE_TRACE, "$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) ACL $stage" + [Environment]::NewLine) }
+}
+Report-Timing 'before-reader-compile'
 ${SDDL_READER}
+Report-Timing 'after-reader-compile'
 $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
 $sid = $identity.User.Value
 $read = @()
 $entries = ConvertFrom-Json -InputObject $env:LA_ENTRIES
 foreach ($entry in $entries) {
   $sddl = $entry.sddl.Replace($env:LA_SID_SLOT, $sid)
+  Report-Timing 'before-setowner'
   $ownerSet = & { $ErrorActionPreference = 'Continue'; & icacls.exe $entry.path /setowner "*$sid" 2>&1 | ForEach-Object { "$_" } }
   if ($LASTEXITCODE -ne 0) { throw "setowner failed: $ownerSet" }
+  Report-Timing 'after-setowner'
   $item = Get-Item -LiteralPath $entry.path -Force
   $security = $item.GetAccessControl('Access')
   $security.SetSecurityDescriptorSddlForm($sddl, 'Access')
   $item.SetAccessControl($security)
+  Report-Timing 'after-write-DACL'
   $read += [pscustomobject]@{ index = [int]$entry.index; sddl = [LaSddl]::Read($entry.path) }
+  Report-Timing 'after-verify-DACL'
 }
 $token = (New-Object System.Security.AccessControl.RawSecurityDescriptor("O:$sid")).GetSddlForm('Owner')
 [pscustomobject]@{ sid = $sid; account = $identity.Name; token = $token; entries = @($read) } | ConvertTo-Json -Compress -Depth 4
