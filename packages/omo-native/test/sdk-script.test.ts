@@ -107,6 +107,23 @@ function packSdk(): string {
           line,
       )
     }
+    const stamp = (label: string) =>
+      `[IO.File]::AppendAllText($env:OMO_PROBE_TRACE, "$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) stage ${label}" + [Environment]::NewLine)`
+    text = text.replace(
+      "$reader = New-Object -ComObject ADsSecurityUtility",
+      [
+        "$readerType = [Type]::GetTypeFromProgID('ADsSecurityUtility', $true)",
+        stamp("resolved-com-type"),
+        "$reader = [Activator]::CreateInstance($readerType)",
+        stamp("activated-com"),
+        "$utilityManifest = [IO.Path]::Combine($PSHOME, 'Modules', 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Utility.psd1')",
+        "$managementManifest = [IO.Path]::Combine($PSHOME, 'Modules', 'Microsoft.PowerShell.Management', 'Microsoft.PowerShell.Management.psd1')",
+        "Import-Module -Name $utilityManifest -ErrorAction Stop",
+        stamp("imported-utility"),
+        "Import-Module -Name $managementManifest -ErrorAction Stop",
+        stamp("imported-management"),
+      ].join("\n"),
+    )
     writeFileSync(path, text)
   }
   const packed = Bun.spawnSync(["npm", "pack", "--silent", "--ignore-scripts", "--pack-destination", dir], {
