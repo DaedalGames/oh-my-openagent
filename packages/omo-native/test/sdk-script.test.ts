@@ -138,15 +138,34 @@ async function runScript(runtime: string, project: string, ...args: string[]): P
   const windowsEnv =
     process.platform === "win32"
       ? Object.fromEntries(
-          ["USERDOMAIN", "SystemRoot", "windir", "ComSpec", "PATHEXT"].flatMap((key) =>
-            process.env[key] === undefined ? [] : [[key, process.env[key]]],
-          ),
+          [
+            "USERDOMAIN",
+            "USERNAME",
+            "COMPUTERNAME",
+            "SystemRoot",
+            "windir",
+            "ComSpec",
+            "PATHEXT",
+            "ProgramData",
+            "ProgramFiles",
+            "ProgramFiles(x86)",
+            "ProgramW6432",
+            "CommonProgramFiles",
+            "CommonProgramFiles(x86)",
+            "CommonProgramW6432",
+            "PROCESSOR_ARCHITECTURE",
+            "NUMBER_OF_PROCESSORS",
+            "SystemDrive",
+          ].flatMap((key) => (process.env[key] === undefined ? [] : [[key, process.env[key]]])),
         )
       : {}
+  const profile = { LOCALAPPDATA: join(home, "AppData", "Local"), APPDATA: join(home, "AppData", "Roaming") }
+  if (process.platform === "win32") for (const path of Object.values(profile)) mkdirSync(path, { recursive: true })
   const child = Bun.spawn([runtime, "probe.mjs", ...args], {
     cwd: join(dir, project),
     env: {
       ...windowsEnv,
+      ...(process.platform === "win32" ? profile : {}),
       PATH: process.env["PATH"] ?? "",
       HOME: home,
       USERPROFILE: home,
