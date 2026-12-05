@@ -1,5 +1,15 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import {
+  appendFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
@@ -14,17 +24,33 @@ import { join } from "node:path"
 const pkgRoot = join(import.meta.dir, "..")
 const repoRoot = join(pkgRoot, "..", "..")
 const pluginRoot = join(repoRoot, "packages", "omo-senpi", "plugin")
-const PROBE = `import { createOmoSdk } from "omo-ai/sdk"
+const PROBE = `import {appendFileSync} from "node:fs"
+import {channel} from "node:diagnostics_channel"
+import {basename} from "node:path"
+const mark = name => appendFileSync(process.env.OMO_PROBE_TRACE, Date.now() + " " + name + "\\n")
+mark("entered")
+channel("child_process").subscribe(({process: child}) => {
+  let name = "unknown"
+  child.once("spawn", () => {
+    name = basename(child.spawnfile ?? "").toLowerCase()
+    mark("spawned " + name)
+  })
+  child.once("exit", (code, signal) => mark("exited " + name + " " + code + " " + signal))
+  child.once("close", code => mark("closed " + name + " " + code))
+})
+const {createOmoSdk} = await import("omo-ai/sdk")
+mark("imported")
+const call = async (name, fn) => {mark(name+" start");try{return await fn()}finally{mark(name+" end")}}
 const sdk = createOmoSdk({ api: \`https://\${crypto.randomUUID()}.invalid\`, env: {} })
 const answers = {
-  status: await sdk.sync.status(),
-  list: await sdk.sync.ownership.list(),
-  use: await sdk.sync.ownership.use({ files: 0 }),
-  enable: await sdk.sync.enable({ onCode: () => {}, confirm: () => true }),
-  recover: await sdk.sync.recover({ confirm: () => true }),
-  config: await sdk.config.status(),
-  whoami: await sdk.account.whoami(),
-  handOver: await sdk.account.credentials.handOver({ what: "stored_credential", destination: { kind: "terminal" } }),
+  status: await call("status",()=>sdk.sync.status()),
+  list: await call("list",()=>sdk.sync.ownership.list()),
+  use: await call("use",()=>sdk.sync.ownership.use({ files: 0 })),
+  enable: await call("enable",()=>sdk.sync.enable({ onCode: () => {}, confirm: () => true })),
+  recover: await call("recover",()=>sdk.sync.recover({ confirm: () => true })),
+  config: await call("config",()=>sdk.config.status()),
+  whoami: await call("whoami",()=>sdk.account.whoami()),
+  handOver: await call("handover",()=>sdk.account.credentials.handOver({ what: "stored_credential", destination: { kind: "terminal" } })),
   // Only where every file is from another build: a current sign-in file would start a real device-code sign-in.
   ...(process.argv.includes("sign-in")
     ? { signIn: await sdk.account.signIn({ method: "device_code", onUserCode: () => {} }) }
@@ -32,6 +58,7 @@ const answers = {
 }
 sdk.close()
 console.log(JSON.stringify(answers))
+mark("returned "+JSON.stringify(process.getActiveResourcesInfo?.() ?? []))
 `
 
 let dir = ""
@@ -50,6 +77,38 @@ function packSdk(): string {
   cpSync(join(pluginRoot, "package.json"), join(stage, "plugin/package.json"))
   for (const file of ["account.js", "config.js", "custody.js", "sign-in.js", "stamp.json"])
     cpSync(join(pluginRoot, "runtime/omo-sdk", file), join(stage, "plugin/runtime/omo-sdk", file))
+  // Diagnostic branch only: timestamp the exact working script, never print paths, arguments, SIDs or descriptors.
+  for (const part of [
+    "bin/lib/omo-sdk.generated.js",
+    ...["account", "config", "sign-in"].map((n) => `plugin/runtime/omo-sdk/${n}.js`),
+  ]) {
+    const path = join(stage, part)
+    let text = readFileSync(path, "utf8")
+    for (const [line, label] of [
+      ["$reader = New-Object -ComObject ADsSecurityUtility", "create-reader"],
+      ["$reader.SecurityMask = 5", "security-mask"],
+      ["$entries = ConvertFrom-Json -InputObject", "parse-entries"],
+      ["foreach ($entry in $entries)", "enter-loop"],
+      ["  $ownerSet = &", "set-owner"],
+      ["  $item = Get-Item", "get-item"],
+      ["  $security = $item.GetAccessControl", "get-security"],
+      ["  $item.SetAccessControl", "write-access"],
+      ["  $raw = $reader.GetSecurityDescriptor", "read-raw"],
+      ["  $bytes = [byte[]]", "unpack"],
+      ["  $descriptor = [System.Security.AccessControl.RawSecurityDescriptor]", "decode"],
+      ["  $read += [pscustomobject]", "format-row"],
+      ["$token = (New-Object System.Security.AccessControl.RawSecurityDescriptor", "format-token"],
+      ["[pscustomobject]@{ sid = $sid; account", "emit"],
+    ] as const) {
+      expect(text.includes("\n" + line)).toBe(true)
+      text = text.replace(
+        "\n" + line,
+        `\n[IO.File]::AppendAllText($env:OMO_PROBE_TRACE, "$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) stage ${label}" + [Environment]::NewLine)\n` +
+          line,
+      )
+    }
+    writeFileSync(path, text)
+  }
   const packed = Bun.spawnSync(["npm", "pack", "--silent", "--ignore-scripts", "--pack-destination", dir], {
     cwd: stage,
     env: { PATH: process.env["PATH"] ?? "", HOME: join(dir, "home") },
@@ -88,17 +147,24 @@ function installPacked(
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), "omo-sdk-script-"))
   mkdirSync(join(dir, "home"))
+  appendFileSync(join(dir, "trace"), Date.now() + " pack start\n")
   const tarball = packSdk()
   installPacked(tarball, "current")
   const built = JSON.parse(readFileSync(join(pluginRoot, "runtime/omo-sdk/stamp.json"), "utf8")).stamp
   installPacked(tarball, "mismatched", { stamp: `${built}-another-build` })
   installPacked(tarball, "planted", { planted: true })
+  appendFileSync(join(dir, "trace"), Date.now() + " 3 fixtures ready\n")
 })
 
-afterAll(() => rmSync(dir, { recursive: true, force: true }))
+afterAll(() => {
+  console.log("SDK_TRACE\n" + readFileSync(join(dir, "trace"), "utf8"))
+  rmSync(dir, { recursive: true, force: true })
+})
 
 async function runScript(runtime: string, project: string, ...args: string[]): Promise<Record<string, unknown>> {
   const home = join(dir, "home")
+  const trace = join(dir, "trace")
+  appendFileSync(trace, Date.now() + " starting " + project + " " + (runtime === "node" ? "Node" : "Bun") + "\n")
   // The custody marker is bound to DOMAIN\user. Dropping USERDOMAIN makes each audited call repeat
   // the verified Windows ACL pass. Keep OS process-launch inputs, not the caller's SDK configuration.
   const windowsEnv =
@@ -111,7 +177,15 @@ async function runScript(runtime: string, project: string, ...args: string[]): P
       : {}
   const child = Bun.spawn([runtime, "probe.mjs", ...args], {
     cwd: join(dir, project),
-    env: { ...windowsEnv, PATH: process.env["PATH"] ?? "", HOME: home, USERPROFILE: home, TMP: dir, TEMP: dir },
+    env: {
+      ...windowsEnv,
+      PATH: process.env["PATH"] ?? "",
+      HOME: home,
+      USERPROFILE: home,
+      TMP: dir,
+      TEMP: dir,
+      OMO_PROBE_TRACE: trace,
+    },
     stdin: "ignore",
     stdout: "pipe",
     stderr: "pipe",
