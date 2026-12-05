@@ -22,18 +22,7 @@ export { type BackgroundSetup, clearBackgroundSetup, readBackgroundSetup, record
 export { realTimers, type Timers } from "./timers.js";
 /** The file a running service publishes in its state dir: the socket on POSIX, the port file on Windows. */
 export declare function deviceServiceEndpointPath(stateDir: string, platform?: NodeJS.Platform): string;
-/** How long an update record may stay in flight and still explain a missing endpoint (a forced drain plus an install). */
-export declare const UPDATE_IN_FLIGHT_MAX_MS: number;
-/**
- * Why a state dir has no service endpoint (#14172), read from the files the service keeps there (relayd docs
- * device-service.md, "State directory"):
- * - `not_installed`: no adopted identity (`device-identity.json`, erased only by a sign-out), so nothing is set up here.
- * - `restarting`: set up, and a process holds the state (`owner.info` names a live pid) or an update is in flight
- *   (`update/update.json` pending or in trial, started within UPDATE_IN_FLIGHT_MAX_MS): the endpoint is coming back.
- * - `not_running`: set up, but nothing is serving or about to (a crash, a hand stop, a removed unit): retrying alone
- *   does not bring it back.
- */
-export declare function deviceServiceAbsence(stateDir: string, nowMs: number): "not_installed" | "restarting" | "not_running";
+export { deviceServiceAbsence, UPDATE_IN_FLIGHT_MAX_MS } from "./state-dir-owner.js";
 export type DeviceService = {
     readonly serviceVersion: string;
     /** omo#13037: this service carries the wake mark and the `wake` target (WAKE_MARK_MIN_SERVICE_VERSION). */
