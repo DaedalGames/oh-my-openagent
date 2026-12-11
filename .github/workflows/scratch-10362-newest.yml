@@ -1,0 +1,19 @@
+name: Scratch 10362 newest-only (ci-platform.yml)
+
+# Throwaway proof for #10362; the branch is deleted after the proof. Concurrency copied from the named workflow.
+on:
+  push:
+    branches: [scratch/10362-proof]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 180
