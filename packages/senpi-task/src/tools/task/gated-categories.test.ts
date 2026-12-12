@@ -40,7 +40,7 @@ describe("gated category listing", () => {
       expect(low?.description).toContain("(requires gpt-6.2-sol)")
       expect(low?.description).toContain(requiredAnnotation("deep-low"))
       expect(low?.description).not.toContain("gpt-6-sol")
-      expect(high?.description).toContain("(requires gpt-6.2-astra)")
+      expect(high?.description).toContain("(requires gpt-6.3-astra)")
       expect(high?.description).toContain(requiredAnnotation("deep-high"))
     })
   })
