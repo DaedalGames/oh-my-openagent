@@ -337,6 +337,8 @@ const FORK_DATA_BOOKKEEPING =
 
 const MUTATES_HOST =
   "loads a kernel module, adds an input device and starts Xorg; its probe refuses any runner but a GitHub-hosted one (xorg-uinput-probe.ts)"
+const OWN_DESKTOP =
+  "installs a window manager and an X server with apt and runs a whole desktop session; the live rows need a host no other job shares"
 const REAL_FILESYSTEMS =
   "loop-mounts btrfs and ext4 images and loads the zfs module; the InstaBox VM kernel has no btrfs (#16872)"
 const DEPLOY_DRY_RUN =
@@ -348,6 +350,7 @@ const DEPLOY_DRY_RUN =
  */
 const HOSTED_ALLOWED: Readonly<Record<string, string>> = {
   "computer-live-linux.yml/xorg-uinput ubuntu-26.04": MUTATES_HOST,
+  "computer-live-linux.yml/xvnc-scenarios ubuntu-26.04": OWN_DESKTOP,
   "isolation-linux-fs.yml/linux-fs ubuntu-26.04": REAL_FILESYSTEMS,
   "get-worker-deploy.yml/deploy-dry-run ubuntu-24.04": DEPLOY_DRY_RUN,
   "web-deploy.yml/deploy-dry-run ubuntu-24.04": DEPLOY_DRY_RUN,
