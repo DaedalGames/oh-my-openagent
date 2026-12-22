@@ -429,6 +429,24 @@ const faults = {
     ["  active = 0\n  rejectQueue()", "  active = 0", "exitSettlesEveryCall", "exit"],
     ["if (!closeRequested || running) return", "if (!closeRequested) return", "closeLeavesNoOrphan", "closeResolves"],
   ],
+  "computer-x11-background-click": [
+    ['press = "waiting"\n', 'press = "waiting"\n  downs += 1\n', "noButtonIsLeftDown", "pressDown"],
+    [
+      'if (stopped || !aimed || press !== "waiting") return',
+      'if (!aimed || press !== "waiting") return',
+      "nothingIsSentAfterAStop",
+      "release",
+    ],
+    ['  if (owner !== "listed") return\n', "", "nothingIsSentToAnotherProcess", "release"],
+    [
+      '  press = "none"\n}\n\nexport function pressDown',
+      "}\n\nexport function pressDown",
+      "aClickBelongsToOneCall",
+      "release",
+    ],
+    ["reading = true\n  shown = false", "reading = true", "noFrameHoldsTheMark", "finishRead"],
+    ["  shown = wanted\n", "  shown = true\n", "aReadLeavesTheMarkAsItWas", "finishRead"],
+  ],
 }
 
 const { models } = JSON.parse(readFileSync("specs/tla/manifest.json", "utf8"))
