@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T04:20:47.999Z",
+  "generatedAt": "2026-12-24T04:22:32.397Z",
   "sourceUrl": "https://models.dev/api.json",
   "models": {
     "gemini-4-argon": {
@@ -182,7 +182,7 @@
         ]
       },
       "limit": {
-        "context": 64000,
+        "context": 65536,
         "output": 16384
       }
     },
@@ -1293,7 +1293,9 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -1495,7 +1497,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 32768
+        "output": 131072
       }
     },
     "zai-org/glm-5.1": {
@@ -1637,7 +1639,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 81920,
+        "output": 65536,
         "input": 262144
       }
     },
@@ -1795,7 +1797,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 16384
+        "output": 384000
       }
     },
     "deepseek-ai/deepseek-v4-pro": {
@@ -1814,7 +1816,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 16384
+        "output": 384000
       }
     },
     "openpipe/qwen3-14b-instruct": {
@@ -1867,8 +1869,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -2241,9 +2242,9 @@
     },
     "tencent/hy3-preview": {
       "id": "tencent/hy3-preview",
-      "family": "Hy",
+      "family": "hy",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -2255,8 +2256,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 262144,
-        "input": 262144
+        "output": 64000
       }
     },
     "moonshot/kimi-k2.5": {
@@ -2394,8 +2394,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
         "output": [
           "text"
@@ -2424,7 +2423,7 @@
       },
       "limit": {
         "context": 500000,
-        "output": 65536,
+        "output": 500000,
         "input": 500000
       }
     },
@@ -6583,7 +6582,7 @@
       },
       "limit": {
         "context": 202752,
-        "output": 16384
+        "output": 131072
       }
     },
     "moonshotai/kimi-k3": {
@@ -6777,8 +6776,8 @@
       },
       "limit": {
         "context": 256000,
-        "output": 32000,
-        "input": 262144
+        "input": 262144,
+        "output": 32000
       }
     },
     "nvidia/llama-3.3-nemotron-super-49b-v1.5": {
@@ -7654,8 +7653,7 @@
       "toolCall": false,
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "image"
@@ -7867,8 +7865,10 @@
       "family": "mistral"
     },
     "mistralai/magistral-small-2506": {
-      "id": "mistralai/Magistral-Small-2506",
-      "reasoning": false,
+      "id": "mistralai/magistral-small-2506",
+      "family": "magistral-small",
+      "reasoning": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -7879,12 +7879,9 @@
         ]
       },
       "limit": {
-        "context": 128000,
-        "input": 32768,
-        "output": 4096
-      },
-      "family": "magistral-small",
-      "temperature": true
+        "context": 32768,
+        "output": 8192
+      }
     },
     "mistralai/mixtral-8x7b-instruct": {
       "id": "mistralai/mixtral-8x7b-instruct",
@@ -7905,9 +7902,10 @@
       }
     },
     "mistralai/mistral-7b-instruct-v0.3": {
-      "id": "mistralai/Mistral-7B-Instruct-v0.3",
-      "reasoning": true,
-      "temperature": true,
+      "id": "mistralai/mistral-7b-instruct-v0.3",
+      "family": "mistral",
+      "reasoning": false,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -7918,8 +7916,8 @@
         ]
       },
       "limit": {
-        "context": 32768,
-        "output": 32768
+        "context": 4096,
+        "output": 4096
       }
     },
     "bytedance/seed-oss-36b-instruct": {
@@ -8597,8 +8595,8 @@
       },
       "limit": {
         "context": 131072,
-        "output": 117964,
-        "input": 120000
+        "input": 120000,
+        "output": 117964
       }
     },
     "primeintellect/intellect-3": {
@@ -15531,10 +15529,10 @@
       }
     },
     "zai-org/glm-4.5-air": {
-      "id": "zai-org/GLM-4.5-Air",
+      "id": "zai-org/glm-4.5-air",
       "family": "glm-air",
-      "reasoning": false,
-      "temperature": true,
+      "reasoning": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -15545,8 +15543,8 @@
         ]
       },
       "limit": {
-        "context": 131000,
-        "output": 131000
+        "context": 131072,
+        "output": 98304
       }
     },
     "zai-org/glm-4.7-flash": {
@@ -16203,10 +16201,10 @@
       }
     },
     "qwen/qwen3-8b": {
-      "id": "Qwen/Qwen3-8B",
+      "id": "qwen/qwen3-8b",
       "family": "qwen",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -16217,8 +16215,8 @@
         ]
       },
       "limit": {
-        "context": 131000,
-        "output": 131000,
+        "context": 41000,
+        "output": 32768,
         "input": 41000
       }
     },
@@ -18481,7 +18479,7 @@
       },
       "limit": {
         "context": 163840,
-        "output": 64000,
+        "output": 32768,
         "input": 163840
       }
     },
@@ -18559,8 +18557,7 @@
       },
       "limit": {
         "context": 164000,
-        "output": 164000,
-        "input": 128000
+        "output": 164000
       }
     },
     "aion-labs/aion-1.0-mini": {
@@ -18586,8 +18583,8 @@
     "aion-labs/aion-2.0": {
       "id": "aion-labs/aion-2.0",
       "family": "aion",
-      "reasoning": false,
-      "temperature": true,
+      "reasoning": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -18873,9 +18870,7 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "pdf"
+          "text"
         ],
         "output": [
           "text"
@@ -18895,8 +18890,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
         "output": [
           "text"
@@ -19097,8 +19091,10 @@
     },
     "nousresearch/hermes-3-llama-3.1-70b": {
       "id": "nousresearch/hermes-3-llama-3.1-70b",
+      "family": "hermes",
       "reasoning": false,
-      "toolCall": false,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -19108,12 +19104,9 @@
         ]
       },
       "limit": {
-        "context": 131072,
-        "input": 65536,
+        "context": 32768,
         "output": 16384
-      },
-      "temperature": true,
-      "family": "nousresearch"
+      }
     },
     "nousresearch/hermes-4-405b:thinking": {
       "id": "NousResearch/hermes-4-405b:thinking",
@@ -19761,8 +19754,8 @@
       "id": "meta-llama/llama-4-maverick",
       "family": "llama",
       "reasoning": false,
-      "temperature": true,
-      "toolCall": false,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text",
@@ -19773,8 +19766,8 @@
         ]
       },
       "limit": {
-        "context": 1048576,
-        "output": 65536,
+        "context": 524288,
+        "output": 32768,
         "input": 1048576
       }
     },
@@ -23346,9 +23339,8 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text",
           "image",
-          "video"
+          "text"
         ],
         "output": [
           "text"
@@ -27344,7 +27336,7 @@
         ]
       },
       "limit": {
-        "context": 204800,
+        "context": 196608,
         "output": 131072
       }
     },
@@ -28601,16 +28593,15 @@
       }
     },
     "google/gemma-4-e2b-it": {
-      "id": "google/gemma-4-E2B-it",
+      "id": "google/gemma-4-e2b-it",
       "family": "gemma",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
-          "image",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
@@ -28622,16 +28613,15 @@
       }
     },
     "google/gemma-4-e4b-it": {
-      "id": "google/gemma-4-E4B-it",
+      "id": "google/gemma-4-e4b-it",
       "family": "gemma",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
-          "image",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
@@ -28983,10 +28973,10 @@
       }
     },
     "qwen/qwen2.5-7b-instruct": {
-      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "id": "qwen/qwen2.5-7b-instruct",
       "family": "qwen",
       "reasoning": false,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -28997,8 +28987,8 @@
         ]
       },
       "limit": {
-        "context": 33000,
-        "output": 4000
+        "context": 32768,
+        "output": 8192
       }
     },
     "qwen/qwen2.5-72b-instruct": {
@@ -30493,10 +30483,10 @@
       }
     },
     "qwen/qwq-32b": {
-      "id": "Qwen/QwQ-32B",
-      "family": "qwen",
+      "id": "qwen/qwq-32b",
+      "family": "qwq",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -30508,7 +30498,7 @@
       },
       "limit": {
         "context": 32768,
-        "output": 32768
+        "output": 8192
       }
     },
     "deepseek/deepseek-v3.1": {
@@ -30839,6 +30829,7 @@
         "input": [
           "text",
           "image",
+          "pdf",
           "video",
           "audio"
         ],
@@ -31058,21 +31049,22 @@
     "mistral-small-4": {
       "id": "mistral-small-4",
       "family": "mistral-small",
-      "reasoning": false,
+      "reasoning": true,
       "temperature": true,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "limit": {
-        "context": 262144,
-        "output": 65536
+        "context": 256000,
+        "output": 256000
       }
     },
     "qwen3-5-27b": {
@@ -42455,8 +42447,8 @@
       "id": "nousresearch/hermes-2-pro-llama-3-8b",
       "family": "hermes",
       "reasoning": false,
-      "temperature": true,
-      "toolCall": false,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -42567,9 +42559,10 @@
     },
     "deepseek/deepseek-r1-distill-llama-70b": {
       "id": "deepseek/deepseek-r1-distill-llama-70b",
+      "family": "deepseek-r",
       "reasoning": true,
-      "temperature": true,
-      "toolCall": false,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -42579,10 +42572,9 @@
         ]
       },
       "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "family": "deepseek-thinking"
+        "context": 32768,
+        "output": 32768
+      }
     },
     "deepseek/deepseek-r1-0528": {
       "id": "deepseek/deepseek-r1-0528",
@@ -42624,9 +42616,10 @@
     },
     "deepseek/deepseek-r1-distill-qwen-32b": {
       "id": "deepseek/deepseek-r1-distill-qwen-32b",
-      "reasoning": false,
-      "temperature": true,
-      "toolCall": false,
+      "family": "deepseek-r",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -42636,10 +42629,9 @@
         ]
       },
       "limit": {
-        "context": 64000,
-        "output": 32000
-      },
-      "family": "deepseek-thinking"
+        "context": 32768,
+        "output": 32768
+      }
     },
     "deepseek/deepseek-chat-v3.1": {
       "id": "deepseek/deepseek-chat-v3.1",
@@ -42797,9 +42789,9 @@
     },
     "openrouter/pareto-code": {
       "id": "openrouter/pareto-code",
-      "reasoning": false,
-      "temperature": false,
-      "toolCall": false,
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -43179,8 +43171,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
         "output": [
           "text"
@@ -45655,7 +45646,7 @@
       "id": "deepseek/deepseek-v3-0324",
       "family": "deepseek",
       "reasoning": false,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -45666,8 +45657,8 @@
         ]
       },
       "limit": {
-        "context": 163840,
-        "output": 163840
+        "context": 128000,
+        "output": 32768
       }
     },
     "openai/o1-mini": {
@@ -47206,7 +47197,7 @@
         ]
       },
       "limit": {
-        "context": 128000,
+        "context": 131072,
         "output": 8192
       }
     },
@@ -47895,7 +47886,7 @@
         ]
       },
       "limit": {
-        "context": 128000,
+        "context": 163842,
         "output": 8000
       }
     },
@@ -48761,16 +48752,15 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "limit": {
-        "context": 1000000,
-        "output": 1000000
+        "context": 1048576,
+        "output": 1048576
       }
     },
     "openai/whisper-1": {
@@ -48923,6 +48913,7 @@
       "toolCall": false,
       "modalities": {
         "input": [
+          "text",
           "audio"
         ],
         "output": [
@@ -50464,7 +50455,7 @@
       "id": "aion-labs/aion-3.0-mini",
       "family": "aion-mini",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -50484,7 +50475,7 @@
       "id": "aion-labs/aion-3.0",
       "family": "aion",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -51084,7 +51075,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 66536
+        "output": 65536
       }
     },
     "workers-ai/@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
@@ -55275,7 +55266,8 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -55303,7 +55295,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 943718
+        "output": 262144
       }
     },
     "~deepseek/deepseek-flash-latest:tee": {
@@ -55323,7 +55315,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 393216
+        "output": 65536
       }
     },
     "~deepseek/deepseek-pro-latest": {
@@ -55663,16 +55655,15 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "limit": {
-        "context": 1048576,
-        "output": 1048576
+        "context": 868928,
+        "output": 868928
       }
     },
     "~moonshotai/kimi-pro-latest": {
@@ -55693,7 +55684,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 693000
+        "output": 943718
       }
     },
     "~openai/gpt-astra-latest": {
@@ -56082,7 +56073,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56182,7 +56174,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56346,7 +56339,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 384000
       }
     },
@@ -56406,7 +56399,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 384000
       }
     },
@@ -56426,7 +56419,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 384000
       }
     },
@@ -56486,7 +56479,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 384000
       }
     },
@@ -56578,7 +56571,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56598,7 +56592,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56618,7 +56613,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56638,7 +56634,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56658,7 +56655,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -56792,7 +56790,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -57050,7 +57049,9 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -57687,8 +57688,9 @@
     },
     "alibaba/qwen-audio-3.1-understanding": {
       "id": "alibaba/qwen-audio-3.1-understanding",
-      "family": "qwen",
+      "family": "qwen-audio",
       "reasoning": false,
+      "temperature": false,
       "toolCall": false,
       "modalities": {
         "input": [
@@ -66796,7 +66798,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 384000
+        "output": 262144
       }
     },
     "deepseek-ai/deepseek-v4-pro-0813": {
@@ -68685,7 +68687,7 @@
       "id": "deepseek/deepseek-v4.1-flash-1017:tee",
       "family": "deepseek-flash",
       "reasoning": true,
-      "temperature": false,
+      "temperature": true,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -68698,7 +68700,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 384000
+        "output": 65536
       }
     },
     "deepseek/deepseek-v4.1-flash-1017:thinking": {
@@ -69436,8 +69438,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -70573,7 +70574,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 32768
+        "output": 40960
       }
     },
     "flexai/qwen4-35b-a3b": {
@@ -73198,7 +73199,8 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -77587,7 +77589,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 131072
+        "output": 65536
       }
     },
     "hf:zai-org/glm-5.3": {
@@ -78180,7 +78182,7 @@
       "limit": {
         "context": 260000,
         "input": 260000,
-        "output": 65536
+        "output": 50000
       }
     },
     "inception/mercury-3": {
@@ -78204,9 +78206,9 @@
       "temperature": true
     },
     "inclusionai/ling-3.0-flash": {
-      "id": "inclusionAI/Ling-3.0-flash",
+      "id": "inclusionai/ling-3.0-flash",
       "family": "ling-flash",
-      "reasoning": true,
+      "reasoning": false,
       "temperature": true,
       "toolCall": true,
       "modalities": {
@@ -78218,7 +78220,7 @@
         ]
       },
       "limit": {
-        "context": 131072,
+        "context": 262144,
         "output": 32768,
         "input": 262144
       }
@@ -78258,12 +78260,11 @@
       },
       "limit": {
         "context": 262144,
-        "output": 32768,
-        "input": 262144
+        "output": 32768
       }
     },
     "inclusionai/ling-3.0-flash-vl": {
-      "id": "inclusionAI/Ling-3.0-flash-VL",
+      "id": "inclusionai/ling-3.0-flash-vl",
       "family": "ling-flash",
       "reasoning": true,
       "temperature": true,
@@ -78279,7 +78280,7 @@
         ]
       },
       "limit": {
-        "context": 131072,
+        "context": 262144,
         "output": 32768,
         "input": 262144
       }
@@ -81002,10 +81003,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video",
-          "pdf",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
@@ -81013,7 +81011,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 1048576,
+        "output": 524288,
         "input": 1048576
       }
     },
@@ -81254,10 +81252,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video",
-          "pdf",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
@@ -81265,7 +81260,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 1048576,
+        "output": 131072,
         "input": 1048576
       }
     },
@@ -83089,7 +83084,7 @@
         ]
       },
       "limit": {
-        "context": 524288,
+        "context": 1048576,
         "input": 524288,
         "output": 262144
       }
@@ -83956,7 +83951,7 @@
       }
     },
     "motif-technologies/motif-3": {
-      "id": "motif-technologies/motif-3",
+      "id": "Motif-Technologies/Motif-3",
       "family": "motif",
       "reasoning": true,
       "temperature": true,
@@ -83971,7 +83966,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 235929
+        "output": 262144
       }
     },
     "muse-ember": {
@@ -85871,7 +85866,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 65536,
+        "output": 262144,
         "input": 262144
       }
     },
@@ -85983,8 +85978,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -85992,7 +85986,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 8192
+        "output": 1048576
       }
     },
     "nvidia/nemotron-3.5-super-vl:free": {
@@ -86147,7 +86141,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 32768
       }
     },
     "nvidia/nvidia-nemotron-3.5-lightning-30b-a3b": {
@@ -89044,11 +89038,12 @@
       "family": "glm-flash",
       "reasoning": true,
       "temperature": true,
-      "toolCall": true,
+      "toolCall": false,
       "modalities": {
         "input": [
           "text",
           "image",
+          "video",
           "pdf"
         ],
         "output": [
@@ -89056,7 +89051,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 131072
       }
     },
@@ -90800,7 +90795,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 65536
+        "output": 131072
       }
     },
     "qwen/qwen3.8-27b:thinking": {
@@ -91020,7 +91015,7 @@
       "limit": {
         "context": 1048576,
         "output": 262144,
-        "input": 1048576
+        "input": 262144
       }
     },
     "qwen/qwen4-35b-a3b-abliterated": {
@@ -91652,7 +91647,7 @@
     "qwen3.5-0.8b": {
       "id": "qwen3.5-0.8b",
       "family": "qwen",
-      "reasoning": false,
+      "reasoning": true,
       "temperature": true,
       "toolCall": true,
       "modalities": {
@@ -91665,7 +91660,7 @@
       },
       "limit": {
         "context": 32768,
-        "output": 8192
+        "output": 32768
       }
     },
     "qwen3.5-27b-claude-4.6-opus-reasoning-distilled-derestricted": {
@@ -91752,7 +91747,7 @@
     "qwen3.5-4b": {
       "id": "qwen3.5-4b",
       "family": "qwen",
-      "reasoning": false,
+      "reasoning": true,
       "temperature": true,
       "toolCall": true,
       "modalities": {
@@ -91765,7 +91760,7 @@
       },
       "limit": {
         "context": 32768,
-        "output": 8192
+        "output": 32768
       }
     },
     "qwen3.6": {
@@ -94013,13 +94008,14 @@
       "id": "seed-2-0-code",
       "family": "seed-code",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
           "image",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -94055,14 +94051,15 @@
       "id": "seed-2-0-lite",
       "family": "seed-lite",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
           "image",
           "audio",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -94107,7 +94104,8 @@
           "text",
           "image",
           "audio",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -94151,7 +94149,8 @@
         "input": [
           "text",
           "image",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -94716,8 +94715,8 @@
         ]
       },
       "limit": {
-        "context": 15000,
-        "output": 15000
+        "context": 60000,
+        "output": 0
       }
     },
     "sparrow/auto": {
@@ -94950,20 +94949,19 @@
       "id": "stepfun/step-5",
       "family": "step",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "input": 1000000,
         "output": 64000
       }
@@ -95240,7 +95238,10 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video",
+          "audio"
         ],
         "output": [
           "text"
@@ -95724,7 +95725,7 @@
     },
     "tencent/deepseek-v4.1-flash-latest": {
       "id": "tencent/deepseek-v4.1-flash-latest",
-      "family": "deepseek",
+      "family": "deepseek-flash",
       "reasoning": true,
       "temperature": true,
       "toolCall": true,
@@ -96791,8 +96792,8 @@
       "id": "tngtech/deepseek-r1t2-chimera",
       "family": "chimera",
       "reasoning": true,
-      "temperature": true,
-      "toolCall": false,
+      "temperature": false,
+      "toolCall": true,
       "modalities": {
         "input": [
           "text"
@@ -99379,8 +99380,8 @@
         ]
       },
       "limit": {
-        "context": 15000,
-        "output": 15000
+        "context": 60000,
+        "output": 0
       }
     },
     "x-preview-f-free": {
@@ -100311,8 +100312,8 @@
         ]
       },
       "limit": {
-        "context": 1000000,
-        "output": 128000
+        "context": 1048576,
+        "output": 262144
       }
     },
     "z-ai/glm-5.2:thinking": {
@@ -102028,7 +102029,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -102048,7 +102050,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -102632,8 +102635,7 @@
       "toolCall": true,
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "text"
@@ -103504,7 +103506,7 @@
       },
       "limit": {
         "context": 1048576,
-        "output": 393216
+        "output": 65536
       }
     },
     "deepseek/deepseek-v4.1-flash-1214:thinking": {
@@ -103721,7 +103723,8 @@
           "text",
           "image",
           "video",
-          "audio"
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -104913,7 +104916,7 @@
       "id": "mistralai/mistral-5-flash",
       "family": "mistral-flash",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -104934,7 +104937,7 @@
       "id": "mistralai/mistral-5-nano",
       "family": "mistral-nano",
       "reasoning": true,
-      "temperature": true,
+      "temperature": false,
       "toolCall": true,
       "modalities": {
         "input": [
@@ -105508,7 +105511,7 @@
         ]
       },
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 262144
       }
     },
@@ -106319,6 +106322,2862 @@
       },
       "limit": {
         "context": 1000000,
+        "output": 131072
+      }
+    },
+    "~moonshotai/kimi-pro-latest:tee": {
+      "id": "~moonshotai/kimi-pro-latest:tee",
+      "family": "kimi-pro",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 943718
+      }
+    },
+    "~z-ai/glm-latest:tee": {
+      "id": "~z-ai/glm-latest:tee",
+      "family": "glm",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 943718
+      }
+    },
+    "abliteration-ai/abliterated-model-large-flash-v2": {
+      "id": "abliteration-ai/abliterated-model-large-flash-v2",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 262144
+      }
+    },
+    "abliteration-ai/arlen-1": {
+      "id": "abliteration-ai/arlen-1",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 1048576
+      }
+    },
+    "allenai/molmo3-4b": {
+      "id": "allenai/molmo3-4b",
+      "family": "molmo",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": false,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 12800,
+        "output": 11520
+      }
+    },
+    "anthropic-claude-opus-5.6": {
+      "id": "anthropic-claude-opus-5.6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "anthropic-claude-sonnet-5.6": {
+      "id": "anthropic-claude-sonnet-5.6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "anthropic/claude-opus-5-6": {
+      "id": "anthropic/claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "anthropic/claude-opus-5.6": {
+      "id": "anthropic/claude-opus-5.6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000,
+        "input": 1000000
+      }
+    },
+    "anthropic/claude-sonnet-5-6": {
+      "id": "anthropic/claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "anthropic/claude-sonnet-5.6": {
+      "id": "anthropic/claude-sonnet-5.6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000,
+        "input": 1000000
+      }
+    },
+    "arlen-1": {
+      "id": "arlen-1",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    },
+    "arnict/deepseek-v4.1-flash-1214-uncensored": {
+      "id": "arnict/deepseek-v4.1-flash-1214-uncensored",
+      "family": "deepseek",
+      "reasoning": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 262144
+      }
+    },
+    "arnict/deepseek-v4.1-flash-1214-uncensored:thinking": {
+      "id": "arnict/deepseek-v4.1-flash-1214-uncensored:thinking",
+      "family": "deepseek",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 262144
+      }
+    },
+    "arrow-2": {
+      "id": "arrow-2",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "arrow-2-telos": {
+      "id": "arrow-2-telos",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 65536
+      }
+    },
+    "arrow-2.5": {
+      "id": "arrow-2.5",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      }
+    },
+    "arrow-2.5-telos": {
+      "id": "arrow-2.5-telos",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      }
+    },
+    "aws-bedrock/claude-opus-5-6": {
+      "id": "aws-bedrock/claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "aws-bedrock/claude-sonnet-5-6": {
+      "id": "aws-bedrock/claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "azure-anthropic/claude-opus-5-6": {
+      "id": "azure-anthropic/claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "azure-anthropic/claude-sonnet-5-6": {
+      "id": "azure-anthropic/claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "azure/gpt-6.3-astra": {
+      "id": "azure/gpt-6.3-astra",
+      "family": "gpt-astra",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
+      }
+    },
+    "cerebras/inkling-2-small": {
+      "id": "cerebras/inkling-2-small",
+      "family": "inkling-small",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 40960
+      }
+    },
+    "claude-opus-5-6": {
+      "id": "claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-opus-5-6@default": {
+      "id": "claude-opus-5-6@default",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-opus-5-6@eu": {
+      "id": "claude-opus-5-6@eu",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-opus-5.6": {
+      "id": "claude-opus-5.6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-sonnet-5-6": {
+      "id": "claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-sonnet-5-6@default": {
+      "id": "claude-sonnet-5-6@default",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-sonnet-5-6@eu": {
+      "id": "claude-sonnet-5-6@eu",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "claude-sonnet-5.6": {
+      "id": "claude-sonnet-5.6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "consensusprotocol/deepseek-v4.1-flash-1214-abliterated": {
+      "id": "consensusprotocol/deepseek-v4.1-flash-1214-abliterated",
+      "family": "deepseek",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "consensusprotocol/deepseek-v4.1-flash-1214-uncensored": {
+      "id": "consensusprotocol/deepseek-v4.1-flash-1214-uncensored",
+      "family": "deepseek",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "coze-2.2-turbo": {
+      "id": "coze-2.2-turbo",
+      "family": "coze-turbo",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      }
+    },
+    "databricks-deepseek-v4-1-flash-1214": {
+      "id": "databricks-deepseek-v4-1-flash-1214",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      }
+    },
+    "databricks-deepseek-v4-1-flash-1214-fast": {
+      "id": "databricks-deepseek-v4-1-flash-1214-fast",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      }
+    },
+    "deepinfra/muse-glimmer-1.5": {
+      "id": "deepinfra/muse-glimmer-1.5",
+      "family": "muse-glimmer",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1000000
+      }
+    },
+    "deepseek-v4-1-flash-1214-unrestricted": {
+      "id": "deepseek-v4-1-flash-1214-unrestricted",
+      "family": "deepseek",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    },
+    "deepseek-v4.1-flash-1214-economy": {
+      "id": "deepseek-v4.1-flash-1214-economy",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      }
+    },
+    "deepseek-v4.1-flash-1214-honey": {
+      "id": "deepseek-v4.1-flash-1214-honey",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      }
+    },
+    "deepseek-v4.1-flash-1214-uncensored": {
+      "id": "deepseek-v4.1-flash-1214-uncensored",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      }
+    },
+    "deepseek-v4.1-flash-1214-uncensored-tee": {
+      "id": "deepseek-v4.1-flash-1214-uncensored-tee",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      }
+    },
+    "deepseek/deepseek-v4.1-flash-1214-ultrafast": {
+      "id": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
+      "family": "deepseek",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "doubao-seed-2.2-turbo": {
+      "id": "doubao-seed-2.2-turbo",
+      "family": "seed-turbo",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      }
+    },
+    "ergo-1-0": {
+      "id": "ergo-1-0",
+      "family": "ergo",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "ernie-5-5-flash-preview": {
+      "id": "ernie-5-5-flash-preview",
+      "family": "ernie",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "ernie-light-dt-1-0": {
+      "id": "ernie-light-dt-1-0",
+      "family": "ernie-light-dt",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "fireworks/minimax-m4": {
+      "id": "fireworks/minimax-m4",
+      "family": "minimax-m",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1040384,
+        "output": 1040384
+      }
+    },
+    "gemini-nano-banana-3": {
+      "id": "gemini-nano-banana-3",
+      "family": "nano-banana",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "gemini/gemini-helium": {
+      "id": "gemini/gemini-helium",
+      "family": "gemini",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      }
+    },
+    "gemma-4-31b-heretic-tee": {
+      "id": "gemma-4-31b-heretic-tee",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "glm-4-6v-flashx": {
+      "id": "glm-4-6v-flashx",
+      "family": "glmv-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      }
+    },
+    "glm-5.3-flash-honey": {
+      "id": "glm-5.3-flash-honey",
+      "family": "glm-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    },
+    "glm-5.3-flash-uncensored-tee": {
+      "id": "glm-5.3-flash-uncensored-tee",
+      "family": "glm-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "glm-5.3-honey": {
+      "id": "glm-5.3-honey",
+      "family": "glm",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    },
+    "glm-5.4-economy": {
+      "id": "glm-5.4-economy",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "global.anthropic.claude-opus-5-6": {
+      "id": "global.anthropic.claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "global.anthropic.claude-sonnet-5-6": {
+      "id": "global.anthropic.claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "google/gemma-4-12b": {
+      "id": "google/gemma-4-12b",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 29491
+      }
+    },
+    "hf:deepseek-ai/deepseek-v4.1-flash-1214": {
+      "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 524288,
+        "output": 65536
+      }
+    },
+    "hf:thinkingmachines/inkling-2-mini": {
+      "id": "hf:thinkingmachines/Inkling-2-Mini",
+      "family": "inkling-mini",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1024000,
+        "output": 65536
+      }
+    },
+    "in.anthropic.claude-sonnet-5-6": {
+      "id": "in.anthropic.claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "infer/claude-opus-5-6:low-cost": {
+      "id": "infer/claude-opus-5-6:low-cost",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "infer/claude-sonnet-5-6:low-cost": {
+      "id": "infer/claude-sonnet-5-6:low-cost",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "inference.net/gemma-4-26b-a4b-it": {
+      "id": "inference.net/gemma-4-26b-a4b-it",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      }
+    },
+    "inference.net/inkling-2-mini": {
+      "id": "inference.net/inkling-2-mini",
+      "family": "inkling-mini",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    },
+    "inference.net/qwen3.6-35b-a3b": {
+      "id": "inference.net/qwen3.6-35b-a3b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    },
+    "intellect-4": {
+      "id": "intellect-4",
+      "family": "intellect",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "k3.2-flash": {
+      "id": "k3.2-flash",
+      "family": "kimi-flash",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "kat-coder-v2.5-dev": {
+      "id": "kat-coder-v2.5-dev",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    },
+    "kimi-k3.1-pro-honey": {
+      "id": "kimi-k3.1-pro-honey",
+      "family": "kimi-pro",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "kimi-k3.1-pro-us": {
+      "id": "Kimi-K3.1-Pro-US",
+      "family": "kimi-pro",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 770000,
+        "output": 131072
+      }
+    },
+    "kimi-k3.2-flash": {
+      "id": "kimi-k3.2-flash",
+      "family": "kimi-flash",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "meta-llama/llama-3.2-3b": {
+      "id": "meta-llama/llama-3.2-3b",
+      "family": "llama",
+      "reasoning": false,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 4096
+      }
+    },
+    "mistralai/devstral-small-2507": {
+      "id": "mistralai/devstral-small-2507",
+      "family": "devstral-small",
+      "reasoning": false,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    },
+    "moonshotai/kimi-k2.8-preview": {
+      "id": "moonshotai/kimi-k2.8-preview",
+      "family": "kimi",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "moonshotai/kimi-k3.1-pro:tee": {
+      "id": "moonshotai/kimi-k3.1-pro:tee",
+      "family": "kimi-pro",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "munito/deepseek-v4.1-flash-1017-abliterated": {
+      "id": "munito/deepseek-v4.1-flash-1017-abliterated",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 943718
+      }
+    },
+    "muse-glimmer-1-5": {
+      "id": "muse-glimmer-1-5",
+      "family": "muse-glimmer",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      }
+    },
+    "muse-glimmer-1-5-30b": {
+      "id": "muse-glimmer-1-5-30b",
+      "family": "muse-glimmer",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 32768
+      }
+    },
+    "muse-glimmer-1.5": {
+      "id": "muse-glimmer-1.5",
+      "family": "muse-glimmer",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "nemotron-3.5-super": {
+      "id": "nemotron-3.5-super",
+      "family": "nemotron-super",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 8192
+      }
+    },
+    "nova-lite-1-0": {
+      "id": "nova-lite-1-0",
+      "family": "nova-lite",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 317379,
+        "output": 10000
+      }
+    },
+    "nova-lite-2": {
+      "id": "nova-lite-2",
+      "family": "nova-lite",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    },
+    "nova-micro-1-0": {
+      "id": "nova-micro-1-0",
+      "family": "nova-micro",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 133003,
+        "output": 10000
+      }
+    },
+    "nova-pro-1-0": {
+      "id": "nova-pro-1-0",
+      "family": "nova-pro",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 317319,
+        "output": 10000
+      }
+    },
+    "orca/orcacyber-glm-5.4": {
+      "id": "orca/orcacyber-glm-5.4",
+      "family": "glm",
+      "reasoning": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048064,
+        "input": 1048064,
+        "output": 128000
+      }
+    },
+    "particle-ai/particle-1:free": {
+      "id": "particle-ai/particle-1:free",
+      "family": "particle",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "phonellm-mini-alpha-2": {
+      "id": "phonellm-mini-alpha-2",
+      "family": "phonellm-mini",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262140,
+        "output": 262140
+      }
+    },
+    "prime-intellect/deepseek-v4.1-flash-1017": {
+      "id": "prime-intellect/deepseek-v4.1-flash-1017",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "prime-intellect/deepseek-v4.1-flash-1214": {
+      "id": "prime-intellect/deepseek-v4.1-flash-1214",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "prime-intellect/deepseek-v4.1-flash-latest": {
+      "id": "prime-intellect/deepseek-v4.1-flash-latest",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "prime-intellect/gemma-4-26b-a4b-it": {
+      "id": "prime-intellect/gemma-4-26b-a4b-it",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      }
+    },
+    "prime-intellect/gemma-4-31b-it": {
+      "id": "prime-intellect/gemma-4-31b-it",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 16384
+      }
+    },
+    "prime-intellect/glm-5.4": {
+      "id": "prime-intellect/glm-5.4",
+      "family": "glm",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "prime-intellect/gpt-oss-120b": {
+      "id": "prime-intellect/gpt-oss-120b",
+      "family": "gpt-oss",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "prime-intellect/gpt-oss-20b": {
+      "id": "prime-intellect/gpt-oss-20b",
+      "family": "gpt-oss",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      }
+    },
+    "prime-intellect/inkling-2-mini": {
+      "id": "prime-intellect/inkling-2-mini",
+      "family": "inkling-mini",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      }
+    },
+    "prime-intellect/inkling-2-small": {
+      "id": "prime-intellect/inkling-2-small",
+      "family": "inkling-small",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      }
+    },
+    "prime-intellect/qwen3.5-9b": {
+      "id": "prime-intellect/qwen3.5-9b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 40960
+      }
+    },
+    "prime-intellect/qwen3.6-35b-a3b": {
+      "id": "prime-intellect/qwen3.6-35b-a3b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    },
+    "prime-intellect/qwen3.8-27b": {
+      "id": "prime-intellect/qwen3.8-27b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    },
+    "prime-intellect/qwen4-35b-a3b": {
+      "id": "prime-intellect/qwen4-35b-a3b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      }
+    },
+    "primeintellect/intellect-4": {
+      "id": "PrimeIntellect/INTELLECT-4",
+      "family": "intellect",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    },
+    "quiver/arrow-2": {
+      "id": "quiver/arrow-2",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "quiver/arrow-2-telos": {
+      "id": "quiver/arrow-2-telos",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      },
+      "limit": {
+        "context": 1050000,
+        "output": 65536
+      }
+    },
+    "quiver/arrow-2.5": {
+      "id": "quiver/arrow-2.5",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      }
+    },
+    "quiver/arrow-2.5-telos": {
+      "id": "quiver/arrow-2.5-telos",
+      "family": "arrow",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 131072,
+        "output": 125000
+      }
+    },
+    "qwen-audio-3-1-understanding": {
+      "id": "qwen-audio-3-1-understanding",
+      "family": "qwen-audio",
+      "reasoning": false,
+      "temperature": false,
+      "toolCall": false,
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 65536,
+        "output": 65536
+      }
+    },
+    "qwen/qwen2.5-coder-0.5b": {
+      "id": "qwen/qwen2.5-coder-0.5b",
+      "family": "qwen-coder",
+      "reasoning": false,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 8192
+      }
+    },
+    "qwen/qwen3.5-2b": {
+      "id": "qwen/qwen3.5-2b",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    },
+    "qwen/qwen4-35b-a3b-fp8": {
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      }
+    },
+    "qwen3.8-27b-uncensored-tee": {
+      "id": "qwen3.8-27b-uncensored-tee",
+      "family": "qwen",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    },
+    "regolo/gemma4-31b": {
+      "id": "regolo/gemma4-31b",
+      "family": "gemma",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 100000
+      }
+    },
+    "regolo/mistral-small-4-119b": {
+      "id": "regolo/mistral-small-4-119b",
+      "family": "mistral-small",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 16384
+      }
+    },
+    "scaledown/toolcall-fast": {
+      "id": "scaledown/toolcall-fast",
+      "reasoning": false,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 100000,
+        "output": 90000
+      }
+    },
+    "stepaudio-2-5-chat": {
+      "id": "stepaudio-2-5-chat",
+      "family": "step-audio",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": false,
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 131072
+      }
+    },
+    "stepfun/step-3.5-flash-2603": {
+      "id": "stepfun/step-3.5-flash-2603",
+      "family": "step-flash",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 256000
+      }
+    },
+    "subq-savant-1.5": {
+      "id": "subq-savant-1.5",
+      "family": "subq-savant",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 4194304,
+        "output": 4194304
+      }
+    },
+    "subquadratic/subq-savant-1.5": {
+      "id": "subquadratic/subq-savant-1.5",
+      "family": "subq-savant",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 4194304,
+        "output": 32768
+      }
+    },
+    "system.ai.claude-opus-5-6": {
+      "id": "system.ai.claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "system.ai.claude-sonnet-5-6": {
+      "id": "system.ai.claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "system.ai.gpt-6-3-astra": {
+      "id": "system.ai.gpt-6-3-astra",
+      "family": "gpt-astra",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
+      }
+    },
+    "tencent/deepseek-v4.1-flash-1214": {
+      "id": "tencent/deepseek-v4.1-flash-1214",
+      "family": "deepseek-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 393216
+      }
+    },
+    "tencent/hy4-flash-fp8": {
+      "id": "tencent/Hy4-flash-FP8",
+      "family": "hy-flash",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "input": 983040,
+        "output": 65536
+      }
+    },
+    "ternary-bonsai-2.5-27b": {
+      "id": "ternary-bonsai-2.5-27b",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    },
+    "thinkingmachines/inkling-2-small:tee": {
+      "id": "thinkingmachines/inkling-2-small:tee",
+      "family": "inkling-small",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 524288,
+        "output": 262144
+      }
+    },
+    "unlimited-svg": {
+      "id": "unlimited-svg",
+      "family": "unlimited-svg",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": false,
+      "modalities": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    },
+    "upstage/solar-mini-4.5": {
+      "id": "upstage/solar-mini-4.5",
+      "family": "solar-mini",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 524288,
+        "output": 131072
+      }
+    },
+    "upstage/solar-pro-4": {
+      "id": "upstage/solar-pro-4",
+      "family": "solar-pro",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 524288,
+        "output": 131072
+      }
+    },
+    "us.anthropic.claude-opus-5-6": {
+      "id": "us.anthropic.claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "us.anthropic.claude-sonnet-5-6": {
+      "id": "us.anthropic.claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "vertex-anthropic/claude-opus-5-6": {
+      "id": "vertex-anthropic/claude-opus-5-6",
+      "family": "claude-opus",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "vertex-anthropic/claude-sonnet-5-6": {
+      "id": "vertex-anthropic/claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      }
+    },
+    "vertex-openai/muse-ember-1.0": {
+      "id": "vertex-openai/muse-ember-1.0",
+      "family": "muse-ember",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 524288
+      }
+    },
+    "vertex-openai/muse-ember-1.1": {
+      "id": "vertex-openai/muse-ember-1.1",
+      "family": "muse-ember",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 524288
+      }
+    },
+    "vertex-openai/muse-spark-1.3": {
+      "id": "vertex-openai/muse-spark-1.3",
+      "family": "muse-spark",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "vertex-openai/muse-wonder-1.0": {
+      "id": "vertex-openai/muse-wonder-1.0",
+      "family": "muse-wonder",
+      "reasoning": true,
+      "temperature": true,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    },
+    "xiaofengalg/mechvl-4b-rl": {
+      "id": "xiaofengalg/mechvl-4b-rl",
+      "family": "mechvl",
+      "reasoning": false,
+      "temperature": true,
+      "toolCall": false,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 16384,
+        "output": 14745
+      }
+    },
+    "z-ai/glm-5.3:tee": {
+      "id": "z-ai/glm-5.3:tee",
+      "family": "glm",
+      "reasoning": true,
+      "temperature": false,
+      "toolCall": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
         "output": 131072
       }
     }
