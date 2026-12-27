@@ -1,0 +1,33 @@
+name: qa memory helper
+on: { push: { branches: [qa/helper-199] } }
+permissions: {}
+jobs:
+  helper:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, host: linux-x64, file: omo-linux-x64 }
+          - { os: ubuntu-24.04-arm, host: linux-arm64, file: omo-linux-arm64 }
+          - { os: macos-15, host: darwin-arm64, file: omo-darwin-arm64 }
+          - { os: macos-15-intel, host: darwin-x64, file: omo-darwin-x64 }
+          - { os: windows-latest, host: win32-x64, file: omo-windows-x64.exe }
+          - { os: windows-11-arm, host: win32-arm64, file: omo-windows-arm64.exe }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: { OMO_DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1" }
+    steps:
+      - shell: bash
+        run: |
+          set -u; X=; [ "$RUNNER_OS" = Windows ] && X=.exe
+          export OMO_HOME="$RUNNER_TEMP/home"; [ "$RUNNER_OS" = Windows ] && export OMO_HOME="$(cygpath -w "$RUNNER_TEMP/home")"
+          mkdir -p "$RUNNER_TEMP/home"; curl -fsSL -o "omo$X" "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/${{ matrix.file }}"; chmod 755 "omo$X"
+          echo "HLP ${{ matrix.host }} $("./omo$X" --version 2>&1 | tail -1 | tr -d '\r')"
+          H="$(find "$RUNNER_TEMP/home" -name "omo-memory-file-helper$X" | head -1)"
+          [ -n "$H" ] || { echo "HLP ${{ matrix.host }} RESULT MISSING"; find "$RUNNER_TEMP/home" -path '*prebuilds*' -type f | head; exit 1; }
+          echo "HLP ${{ matrix.host }} at ${H#*home/}"; S="$("$H" selftest | tr -d '\r')"; echo "HLP ${{ matrix.host }} selftest $S"
+          D="$(mktemp -d)"; W="$D"; [ "$RUNNER_OS" = Windows ] && W="$(cygpath -w "$D")"; O="$(printf no | "$H" write --root "$W" ../out.md 2)" || true; echo "HLP ${{ matrix.host }} outside: $O"
+          if [ "$RUNNER_OS" = macOS ]; then E=senpi-desktop-engine-${{ matrix.host }}; curl -fsSL -o "$E" "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/$E"; FX="$(find "$RUNNER_TEMP/home" -path '*/runtime/omo' -type f | head -1)"
+            for B in ./omo "$E" $FX; do codesign --verify --strict "$B" && codesign -dv --verbose=2 "$B" 2>&1 | grep -q '^TeamIdentifier=523JNR86LZ' && echo "HLP ${{ matrix.host }} signed: ${B#*home/} $(codesign -dv "$B" 2>&1 | grep ^Identifier)" || { echo "HLP ${{ matrix.host }} RESULT NOT SIGNED $B"; exit 1; }; done; fi
+          if [ "$RUNNER_OS" = macOS ]; then codesign --verify --strict "$H" && echo "HLP ${{ matrix.host }} signature valid: $(codesign -dv --verbose=2 "$H" 2>&1 | grep -E '^(Identifier|TeamIdentifier|Authority=Developer ID A)' | tr '\n' ' ')"; codesign -dv --verbose=2 "$H" 2>&1 | grep -q 'TeamIdentifier=523JNR86LZ' || { echo "HLP ${{ matrix.host }} RESULT NOT SIGNED"; exit 1; }; fi
+          case "$S" in *'"selftest":true'*) echo "HLP ${{ matrix.host }} RESULT OK";; *) echo "HLP ${{ matrix.host }} RESULT BAD"; exit 1;; esac
