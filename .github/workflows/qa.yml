@@ -1,0 +1,19 @@
+name: get.omo.dev CI
+run-name: "one-time check of a killed first start on Windows"
+on: { push: { branches: [qa/winkill] } }
+permissions:
+  contents: read
+jobs:
+  kill:
+    strategy: { fail-fast: false, matrix: { v: ["5.1.199"] } }
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: "24" }
+      - shell: bash
+        run: |
+          curl -fsSLo omo.exe "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v${{ matrix.v }}/omo-windows-x64.exe"
+          node winkill.mjs "${{ matrix.v }}" "$PWD/omo.exe" 2>&1
